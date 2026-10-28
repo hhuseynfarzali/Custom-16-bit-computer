@@ -11,7 +11,7 @@
           <rotation rotation="2"/>
         </entry>
       </elementAttributes>
-      <pos x="-180" y="120"/>
+      <pos x="-240" y="-60"/>
     </visualElement>
     <visualElement>
       <elementName>Clock</elementName>
@@ -25,7 +25,7 @@
           <string>Auto Clock</string>
         </entry>
       </elementAttributes>
-      <pos x="-340" y="120"/>
+      <pos x="-400" y="-60"/>
     </visualElement>
     <visualElement>
       <elementName>In</elementName>
@@ -35,7 +35,7 @@
           <string>Manual IN</string>
         </entry>
       </elementAttributes>
-      <pos x="-340" y="60"/>
+      <pos x="-400" y="-120"/>
     </visualElement>
     <visualElement>
       <elementName>LED</elementName>
@@ -50,7 +50,7 @@
           </awt-color>
         </entry>
       </elementAttributes>
-      <pos x="-100" y="120"/>
+      <pos x="-160" y="-60"/>
     </visualElement>
     <visualElement>
       <elementName>Tristate Output 16-bit Register.dig</elementName>
@@ -60,7 +60,7 @@
           <shapeType>MINIMIZED</shapeType>
         </entry>
       </elementAttributes>
-      <pos x="300" y="120"/>
+      <pos x="220" y="120"/>
     </visualElement>
     <visualElement>
       <elementName>In</elementName>
@@ -71,10 +71,10 @@
         </entry>
         <entry>
           <string>Label</string>
-          <string>EN</string>
+          <string>ENA</string>
         </entry>
       </elementAttributes>
-      <pos x="200" y="120"/>
+      <pos x="140" y="120"/>
     </visualElement>
     <visualElement>
       <elementName>In</elementName>
@@ -85,10 +85,10 @@
         </entry>
         <entry>
           <string>Label</string>
-          <string>LD</string>
+          <string>LDD</string>
         </entry>
       </elementAttributes>
-      <pos x="200" y="220"/>
+      <pos x="140" y="240"/>
     </visualElement>
     <visualElement>
       <elementName>In</elementName>
@@ -102,219 +102,21 @@
           <string>CLR</string>
         </entry>
       </elementAttributes>
-      <pos x="200" y="240"/>
-    </visualElement>
-    <visualElement>
-      <elementName>Tristate Output 16-bit Register.dig</elementName>
-      <elementAttributes>
-        <entry>
-          <string>shapeType</string>
-          <shapeType>MINIMIZED</shapeType>
-        </entry>
-      </elementAttributes>
-      <pos x="300" y="280"/>
-    </visualElement>
-    <visualElement>
-      <elementName>In</elementName>
-      <elementAttributes>
-        <entry>
-          <string>small</string>
-          <boolean>true</boolean>
-        </entry>
-        <entry>
-          <string>Label</string>
-          <string>EN</string>
-        </entry>
-      </elementAttributes>
-      <pos x="200" y="280"/>
-    </visualElement>
-    <visualElement>
-      <elementName>In</elementName>
-      <elementAttributes>
-        <entry>
-          <string>small</string>
-          <boolean>true</boolean>
-        </entry>
-        <entry>
-          <string>Label</string>
-          <string>LD</string>
-        </entry>
-      </elementAttributes>
-      <pos x="200" y="380"/>
-    </visualElement>
-    <visualElement>
-      <elementName>In</elementName>
-      <elementAttributes>
-        <entry>
-          <string>small</string>
-          <boolean>true</boolean>
-        </entry>
-        <entry>
-          <string>Label</string>
-          <string>CLR</string>
-        </entry>
-      </elementAttributes>
-      <pos x="200" y="400"/>
-    </visualElement>
-    <visualElement>
-      <elementName>Tristate Output 16-bit Register.dig</elementName>
-      <elementAttributes>
-        <entry>
-          <string>shapeType</string>
-          <shapeType>MINIMIZED</shapeType>
-        </entry>
-      </elementAttributes>
-      <pos x="300" y="440"/>
-    </visualElement>
-    <visualElement>
-      <elementName>In</elementName>
-      <elementAttributes>
-        <entry>
-          <string>small</string>
-          <boolean>true</boolean>
-        </entry>
-        <entry>
-          <string>Label</string>
-          <string>EN</string>
-        </entry>
-      </elementAttributes>
-      <pos x="200" y="440"/>
-    </visualElement>
-    <visualElement>
-      <elementName>In</elementName>
-      <elementAttributes>
-        <entry>
-          <string>small</string>
-          <boolean>true</boolean>
-        </entry>
-        <entry>
-          <string>Label</string>
-          <string>LD</string>
-        </entry>
-      </elementAttributes>
-      <pos x="200" y="540"/>
-    </visualElement>
-    <visualElement>
-      <elementName>In</elementName>
-      <elementAttributes>
-        <entry>
-          <string>small</string>
-          <boolean>true</boolean>
-        </entry>
-        <entry>
-          <string>Label</string>
-          <string>CLR</string>
-        </entry>
-      </elementAttributes>
-      <pos x="200" y="560"/>
-    </visualElement>
-    <visualElement>
-      <elementName>Tristate Output 16-bit Register.dig</elementName>
-      <elementAttributes>
-        <entry>
-          <string>shapeType</string>
-          <shapeType>MINIMIZED</shapeType>
-        </entry>
-      </elementAttributes>
-      <pos x="300" y="600"/>
-    </visualElement>
-    <visualElement>
-      <elementName>In</elementName>
-      <elementAttributes>
-        <entry>
-          <string>small</string>
-          <boolean>true</boolean>
-        </entry>
-        <entry>
-          <string>Label</string>
-          <string>EN</string>
-        </entry>
-      </elementAttributes>
-      <pos x="200" y="600"/>
-    </visualElement>
-    <visualElement>
-      <elementName>In</elementName>
-      <elementAttributes>
-        <entry>
-          <string>small</string>
-          <boolean>true</boolean>
-        </entry>
-        <entry>
-          <string>Label</string>
-          <string>LD</string>
-        </entry>
-      </elementAttributes>
-      <pos x="200" y="700"/>
-    </visualElement>
-    <visualElement>
-      <elementName>In</elementName>
-      <elementAttributes>
-        <entry>
-          <string>small</string>
-          <boolean>true</boolean>
-        </entry>
-        <entry>
-          <string>Label</string>
-          <string>CLR</string>
-        </entry>
-      </elementAttributes>
-      <pos x="200" y="720"/>
+      <pos x="140" y="260"/>
     </visualElement>
     <visualElement>
       <elementName>Text</elementName>
       <elementAttributes>
         <entry>
           <string>textFontSize</string>
-          <int>32</int>
+          <int>28</int>
         </entry>
         <entry>
           <string>Description</string>
-          <string>%eip</string>
+          <string>%ax</string>
         </entry>
       </elementAttributes>
-      <pos x="460" y="160"/>
-    </visualElement>
-    <visualElement>
-      <elementName>Text</elementName>
-      <elementAttributes>
-        <entry>
-          <string>textFontSize</string>
-          <int>32</int>
-        </entry>
-        <entry>
-          <string>Description</string>
-          <string>%eax</string>
-        </entry>
-      </elementAttributes>
-      <pos x="460" y="320"/>
-    </visualElement>
-    <visualElement>
-      <elementName>Text</elementName>
-      <elementAttributes>
-        <entry>
-          <string>textFontSize</string>
-          <int>32</int>
-        </entry>
-        <entry>
-          <string>Description</string>
-          <string>%ecx</string>
-        </entry>
-      </elementAttributes>
-      <pos x="460" y="480"/>
-    </visualElement>
-    <visualElement>
-      <elementName>Text</elementName>
-      <elementAttributes>
-        <entry>
-          <string>textFontSize</string>
-          <int>32</int>
-        </entry>
-        <entry>
-          <string>Description</string>
-          <string>%edx</string>
-        </entry>
-      </elementAttributes>
-      <pos x="460" y="640"/>
+      <pos x="420" y="200"/>
     </visualElement>
     <visualElement>
       <elementName>Text</elementName>
@@ -328,7 +130,7 @@
           <string>Data Bus Line</string>
         </entry>
       </elementAttributes>
-      <pos x="320" y="40"/>
+      <pos x="320" y="-260"/>
     </visualElement>
     <visualElement>
       <elementName>In</elementName>
@@ -343,14 +145,14 @@
         </entry>
         <entry>
           <string>Label</string>
-          <string>BUS IN</string>
+          <string>DATA BUS IN</string>
         </entry>
         <entry>
           <string>Bits</string>
           <int>16</int>
         </entry>
       </elementAttributes>
-      <pos x="380" y="-60"/>
+      <pos x="380" y="-220"/>
     </visualElement>
     <visualElement>
       <elementName>Text</elementName>
@@ -364,7 +166,7 @@
           <string>Clock Line</string>
         </entry>
       </elementAttributes>
-      <pos x="-100" y="60"/>
+      <pos x="-240" y="-160"/>
     </visualElement>
     <visualElement>
       <elementName>Tristate Output 16-bit Register.dig</elementName>
@@ -374,59 +176,7 @@
           <shapeType>MINIMIZED</shapeType>
         </entry>
       </elementAttributes>
-      <pos x="820" y="100"/>
-    </visualElement>
-    <visualElement>
-      <elementName>In</elementName>
-      <elementAttributes>
-        <entry>
-          <string>small</string>
-          <boolean>true</boolean>
-        </entry>
-        <entry>
-          <string>Label</string>
-          <string>LD</string>
-        </entry>
-      </elementAttributes>
-      <pos x="720" y="200"/>
-    </visualElement>
-    <visualElement>
-      <elementName>In</elementName>
-      <elementAttributes>
-        <entry>
-          <string>small</string>
-          <boolean>true</boolean>
-        </entry>
-        <entry>
-          <string>Label</string>
-          <string>CLR</string>
-        </entry>
-      </elementAttributes>
-      <pos x="720" y="220"/>
-    </visualElement>
-    <visualElement>
-      <elementName>Tristate Output 16-bit Register.dig</elementName>
-      <elementAttributes>
-        <entry>
-          <string>shapeType</string>
-          <shapeType>MINIMIZED</shapeType>
-        </entry>
-      </elementAttributes>
-      <pos x="820" y="260"/>
-    </visualElement>
-    <visualElement>
-      <elementName>In</elementName>
-      <elementAttributes>
-        <entry>
-          <string>small</string>
-          <boolean>true</boolean>
-        </entry>
-        <entry>
-          <string>Label</string>
-          <string>LD</string>
-        </entry>
-      </elementAttributes>
-      <pos x="720" y="360"/>
+      <pos x="760" y="100"/>
     </visualElement>
     <visualElement>
       <elementName>Text</elementName>
@@ -437,24 +187,10 @@
         </entry>
         <entry>
           <string>Description</string>
-          <string>%alu1</string>
+          <string>%arx</string>
         </entry>
       </elementAttributes>
-      <pos x="980" y="140"/>
-    </visualElement>
-    <visualElement>
-      <elementName>Text</elementName>
-      <elementAttributes>
-        <entry>
-          <string>textFontSize</string>
-          <int>28</int>
-        </entry>
-        <entry>
-          <string>Description</string>
-          <string>%alu2</string>
-        </entry>
-      </elementAttributes>
-      <pos x="980" y="300"/>
+      <pos x="960" y="160"/>
     </visualElement>
     <visualElement>
       <elementName>16-bit Adder.dig</elementName>
@@ -464,21 +200,7 @@
           <shapeType>MINIMIZED</shapeType>
         </entry>
       </elementAttributes>
-      <pos x="1100" y="180"/>
-    </visualElement>
-    <visualElement>
-      <elementName>In</elementName>
-      <elementAttributes>
-        <entry>
-          <string>small</string>
-          <boolean>true</boolean>
-        </entry>
-        <entry>
-          <string>Label</string>
-          <string>CLR</string>
-        </entry>
-      </elementAttributes>
-      <pos x="720" y="380"/>
+      <pos x="720" y="340"/>
     </visualElement>
     <visualElement>
       <elementName>In</elementName>
@@ -492,7 +214,7 @@
           <string>SUB</string>
         </entry>
       </elementAttributes>
-      <pos x="1060" y="260"/>
+      <pos x="680" y="420"/>
     </visualElement>
     <visualElement>
       <elementName>In</elementName>
@@ -503,44 +225,10 @@
         </entry>
         <entry>
           <string>Label</string>
-          <string>EN</string>
+          <string>END</string>
         </entry>
       </elementAttributes>
-      <pos x="1060" y="280"/>
-    </visualElement>
-    <visualElement>
-      <elementName>Out</elementName>
-      <elementAttributes>
-        <entry>
-          <string>small</string>
-          <boolean>true</boolean>
-        </entry>
-        <entry>
-          <string>Label</string>
-          <string>O1</string>
-        </entry>
-      </elementAttributes>
-      <pos x="1360" y="220"/>
-    </visualElement>
-    <visualElement>
-      <elementName>Const</elementName>
-      <elementAttributes>
-        <entry>
-          <string>intFormat</string>
-          <intFormat>hex</intFormat>
-        </entry>
-      </elementAttributes>
-      <pos x="720" y="100"/>
-    </visualElement>
-    <visualElement>
-      <elementName>Const</elementName>
-      <elementAttributes>
-        <entry>
-          <string>intFormat</string>
-          <intFormat>hex</intFormat>
-        </entry>
-      </elementAttributes>
-      <pos x="720" y="260"/>
+      <pos x="680" y="440"/>
     </visualElement>
     <visualElement>
       <elementName>RAMDualPort</elementName>
@@ -558,55 +246,7 @@
           <intFormat>hex</intFormat>
         </entry>
       </elementAttributes>
-      <pos x="1060" y="600"/>
-    </visualElement>
-    <visualElement>
-      <elementName>In</elementName>
-      <elementAttributes>
-        <entry>
-          <string>small</string>
-          <boolean>true</boolean>
-        </entry>
-        <entry>
-          <string>Label</string>
-          <string>LD</string>
-        </entry>
-      </elementAttributes>
-      <pos x="1040" y="640"/>
-    </visualElement>
-    <visualElement>
-      <elementName>In</elementName>
-      <elementAttributes>
-        <entry>
-          <string>small</string>
-          <boolean>true</boolean>
-        </entry>
-        <entry>
-          <string>Label</string>
-          <string>EN</string>
-        </entry>
-      </elementAttributes>
-      <pos x="1040" y="680"/>
-    </visualElement>
-    <visualElement>
-      <elementName>Tristate Output 16-bit Register.dig</elementName>
-      <elementAttributes>
-        <entry>
-          <string>shapeType</string>
-          <shapeType>MINIMIZED</shapeType>
-        </entry>
-      </elementAttributes>
-      <pos x="820" y="460"/>
-    </visualElement>
-    <visualElement>
-      <elementName>Const</elementName>
-      <elementAttributes>
-        <entry>
-          <string>intFormat</string>
-          <intFormat>hex</intFormat>
-        </entry>
-      </elementAttributes>
-      <pos x="720" y="460"/>
+      <pos x="720" y="1020"/>
     </visualElement>
     <visualElement>
       <elementName>Switch</elementName>
@@ -616,7 +256,53 @@
           <int>16</int>
         </entry>
       </elementAttributes>
-      <pos x="500" y="-60"/>
+      <pos x="500" y="-220"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry>
+          <string>small</string>
+          <boolean>true</boolean>
+        </entry>
+        <entry>
+          <string>Description</string>
+          <string>Custom input provider for bus.</string>
+        </entry>
+        <entry>
+          <string>Label</string>
+          <string>ADDR BUS IN</string>
+        </entry>
+        <entry>
+          <string>Bits</string>
+          <int>16</int>
+        </entry>
+      </elementAttributes>
+      <pos x="380" y="-200"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Switch</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Bits</string>
+          <int>16</int>
+        </entry>
+      </elementAttributes>
+      <pos x="480" y="-200"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Text</elementName>
+      <elementAttributes>
+        <entry>
+          <string>textFontSize</string>
+          <int>28</int>
+        </entry>
+        <entry>
+          <string>Description</string>
+          <string>Addr Bus Line</string>
+        </entry>
+      </elementAttributes>
+      <pos x="320" y="-180"/>
     </visualElement>
     <visualElement>
       <elementName>In</elementName>
@@ -627,10 +313,48 @@
         </entry>
         <entry>
           <string>Label</string>
-          <string>LD</string>
+          <string>END</string>
         </entry>
       </elementAttributes>
-      <pos x="720" y="560"/>
+      <pos x="140" y="140"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tristate Output 16-bit Register.dig</elementName>
+      <elementAttributes>
+        <entry>
+          <string>shapeType</string>
+          <shapeType>MINIMIZED</shapeType>
+        </entry>
+      </elementAttributes>
+      <pos x="220" y="360"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry>
+          <string>small</string>
+          <boolean>true</boolean>
+        </entry>
+        <entry>
+          <string>Label</string>
+          <string>ENA</string>
+        </entry>
+      </elementAttributes>
+      <pos x="140" y="360"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry>
+          <string>small</string>
+          <boolean>true</boolean>
+        </entry>
+        <entry>
+          <string>Label</string>
+          <string>LDD</string>
+        </entry>
+      </elementAttributes>
+      <pos x="140" y="480"/>
     </visualElement>
     <visualElement>
       <elementName>In</elementName>
@@ -644,7 +368,287 @@
           <string>CLR</string>
         </entry>
       </elementAttributes>
-      <pos x="720" y="580"/>
+      <pos x="140" y="500"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Text</elementName>
+      <elementAttributes>
+        <entry>
+          <string>textFontSize</string>
+          <int>28</int>
+        </entry>
+        <entry>
+          <string>Description</string>
+          <string>%cx</string>
+        </entry>
+      </elementAttributes>
+      <pos x="420" y="440"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry>
+          <string>small</string>
+          <boolean>true</boolean>
+        </entry>
+        <entry>
+          <string>Label</string>
+          <string>END</string>
+        </entry>
+      </elementAttributes>
+      <pos x="140" y="380"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tristate Output 16-bit Register.dig</elementName>
+      <elementAttributes>
+        <entry>
+          <string>shapeType</string>
+          <shapeType>MINIMIZED</shapeType>
+        </entry>
+      </elementAttributes>
+      <pos x="220" y="600"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry>
+          <string>small</string>
+          <boolean>true</boolean>
+        </entry>
+        <entry>
+          <string>Label</string>
+          <string>ENA</string>
+        </entry>
+      </elementAttributes>
+      <pos x="140" y="600"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry>
+          <string>small</string>
+          <boolean>true</boolean>
+        </entry>
+        <entry>
+          <string>Label</string>
+          <string>LDD</string>
+        </entry>
+      </elementAttributes>
+      <pos x="140" y="720"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry>
+          <string>small</string>
+          <boolean>true</boolean>
+        </entry>
+        <entry>
+          <string>Label</string>
+          <string>CLR</string>
+        </entry>
+      </elementAttributes>
+      <pos x="140" y="740"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Text</elementName>
+      <elementAttributes>
+        <entry>
+          <string>textFontSize</string>
+          <int>28</int>
+        </entry>
+        <entry>
+          <string>Description</string>
+          <string>%dx</string>
+        </entry>
+      </elementAttributes>
+      <pos x="420" y="680"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry>
+          <string>small</string>
+          <boolean>true</boolean>
+        </entry>
+        <entry>
+          <string>Label</string>
+          <string>END</string>
+        </entry>
+      </elementAttributes>
+      <pos x="140" y="620"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Const</elementName>
+      <elementAttributes/>
+      <pos x="680" y="120"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Const</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Value</string>
+          <long>0</long>
+        </entry>
+      </elementAttributes>
+      <pos x="680" y="100"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry>
+          <string>small</string>
+          <boolean>true</boolean>
+        </entry>
+        <entry>
+          <string>Label</string>
+          <string>LDD</string>
+        </entry>
+      </elementAttributes>
+      <pos x="680" y="220"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry>
+          <string>small</string>
+          <boolean>true</boolean>
+        </entry>
+        <entry>
+          <string>Label</string>
+          <string>CLR</string>
+        </entry>
+      </elementAttributes>
+      <pos x="680" y="240"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tristate Output 16-bit Register.dig</elementName>
+      <elementAttributes>
+        <entry>
+          <string>shapeType</string>
+          <shapeType>MINIMIZED</shapeType>
+        </entry>
+      </elementAttributes>
+      <pos x="760" y="520"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Text</elementName>
+      <elementAttributes>
+        <entry>
+          <string>textFontSize</string>
+          <int>28</int>
+        </entry>
+        <entry>
+          <string>Description</string>
+          <string>%ary</string>
+        </entry>
+      </elementAttributes>
+      <pos x="960" y="580"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Const</elementName>
+      <elementAttributes/>
+      <pos x="680" y="540"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Const</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Value</string>
+          <long>0</long>
+        </entry>
+      </elementAttributes>
+      <pos x="680" y="520"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry>
+          <string>small</string>
+          <boolean>true</boolean>
+        </entry>
+        <entry>
+          <string>Label</string>
+          <string>LDD</string>
+        </entry>
+      </elementAttributes>
+      <pos x="680" y="640"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry>
+          <string>small</string>
+          <boolean>true</boolean>
+        </entry>
+        <entry>
+          <string>Label</string>
+          <string>CLR</string>
+        </entry>
+      </elementAttributes>
+      <pos x="680" y="660"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tristate Output 16-bit Register.dig</elementName>
+      <elementAttributes>
+        <entry>
+          <string>shapeType</string>
+          <shapeType>MINIMIZED</shapeType>
+        </entry>
+      </elementAttributes>
+      <pos x="760" y="780"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry>
+          <string>small</string>
+          <boolean>true</boolean>
+        </entry>
+        <entry>
+          <string>Label</string>
+          <string>LDD</string>
+        </entry>
+      </elementAttributes>
+      <pos x="680" y="900"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Const</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Value</string>
+          <long>0</long>
+        </entry>
+      </elementAttributes>
+      <pos x="680" y="800"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry>
+          <string>small</string>
+          <boolean>true</boolean>
+        </entry>
+        <entry>
+          <string>Label</string>
+          <string>ENA</string>
+        </entry>
+      </elementAttributes>
+      <pos x="680" y="780"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry>
+          <string>small</string>
+          <boolean>true</boolean>
+        </entry>
+        <entry>
+          <string>Label</string>
+          <string>CLR</string>
+        </entry>
+      </elementAttributes>
+      <pos x="680" y="920"/>
     </visualElement>
     <visualElement>
       <elementName>Text</elementName>
@@ -658,379 +662,561 @@
           <string>%mar</string>
         </entry>
       </elementAttributes>
-      <pos x="980" y="500"/>
+      <pos x="960" y="860"/>
     </visualElement>
     <visualElement>
-      <elementName>ROM</elementName>
+      <elementName>In</elementName>
       <elementAttributes>
         <entry>
-          <string>AddrBits</string>
-          <int>16</int>
+          <string>small</string>
+          <boolean>true</boolean>
         </entry>
         <entry>
-          <string>Bits</string>
-          <int>16</int>
+          <string>Label</string>
+          <string>LDD</string>
         </entry>
       </elementAttributes>
-      <pos x="-20" y="-100"/>
+      <pos x="680" y="1060"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry>
+          <string>small</string>
+          <boolean>true</boolean>
+        </entry>
+        <entry>
+          <string>Label</string>
+          <string>END</string>
+        </entry>
+      </elementAttributes>
+      <pos x="680" y="1100"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tristate Output 16-bit PC.dig</elementName>
+      <elementAttributes>
+        <entry>
+          <string>shapeType</string>
+          <shapeType>MINIMIZED</shapeType>
+        </entry>
+      </elementAttributes>
+      <pos x="760" y="-60"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry>
+          <string>small</string>
+          <boolean>true</boolean>
+        </entry>
+        <entry>
+          <string>Label</string>
+          <string>ENA</string>
+        </entry>
+      </elementAttributes>
+      <pos x="680" y="-60"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry>
+          <string>small</string>
+          <boolean>true</boolean>
+        </entry>
+        <entry>
+          <string>Label</string>
+          <string>CNT</string>
+        </entry>
+      </elementAttributes>
+      <pos x="680" y="-40"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry>
+          <string>small</string>
+          <boolean>true</boolean>
+        </entry>
+        <entry>
+          <string>Label</string>
+          <string>CLR</string>
+        </entry>
+      </elementAttributes>
+      <pos x="680" y="40"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry>
+          <string>small</string>
+          <boolean>true</boolean>
+        </entry>
+        <entry>
+          <string>Label</string>
+          <string>LDD</string>
+        </entry>
+      </elementAttributes>
+      <pos x="680" y="20"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Text</elementName>
+      <elementAttributes>
+        <entry>
+          <string>textFontSize</string>
+          <int>28</int>
+        </entry>
+        <entry>
+          <string>Description</string>
+          <string>%pc</string>
+        </entry>
+      </elementAttributes>
+      <pos x="960" y="-20"/>
     </visualElement>
   </visualElements>
   <wires>
     <wire>
-      <p1 x="1040" y="640"/>
-      <p2 x="1060" y="640"/>
+      <p1 x="-180" y="0"/>
+      <p2 x="-40" y="0"/>
     </wire>
     <wire>
-      <p1 x="1120" y="640"/>
-      <p2 x="1440" y="640"/>
+      <p1 x="540" y="0"/>
+      <p2 x="760" y="0"/>
     </wire>
     <wire>
-      <p1 x="720" y="260"/>
-      <p2 x="820" y="260"/>
+      <p1 x="680" y="640"/>
+      <p2 x="760" y="640"/>
     </wire>
     <wire>
-      <p1 x="1060" y="260"/>
-      <p2 x="1100" y="260"/>
+      <p1 x="140" y="260"/>
+      <p2 x="220" y="260"/>
     </wire>
     <wire>
-      <p1 x="720" y="580"/>
-      <p2 x="820" y="580"/>
+      <p1 x="680" y="900"/>
+      <p2 x="760" y="900"/>
     </wire>
     <wire>
-      <p1 x="120" y="520"/>
-      <p2 x="300" y="520"/>
+      <p1 x="20" y="520"/>
+      <p2 x="220" y="520"/>
     </wire>
     <wire>
-      <p1 x="460" y="520"/>
-      <p2 x="540" y="520"/>
+      <p1 x="680" y="520"/>
+      <p2 x="760" y="520"/>
     </wire>
     <wire>
-      <p1 x="120" y="200"/>
-      <p2 x="300" y="200"/>
+      <p1 x="140" y="140"/>
+      <p2 x="220" y="140"/>
     </wire>
     <wire>
-      <p1 x="460" y="200"/>
-      <p2 x="540" y="200"/>
+      <p1 x="40" y="780"/>
+      <p2 x="220" y="780"/>
     </wire>
     <wire>
-      <p1 x="720" y="200"/>
-      <p2 x="820" y="200"/>
+      <p1 x="680" y="780"/>
+      <p2 x="760" y="780"/>
     </wire>
     <wire>
-      <p1 x="1080" y="200"/>
-      <p2 x="1100" y="200"/>
+      <p1 x="540" y="1040"/>
+      <p2 x="720" y="1040"/>
     </wire>
     <wire>
-      <p1 x="1340" y="200"/>
-      <p2 x="1440" y="200"/>
+      <p1 x="580" y="-20"/>
+      <p2 x="760" y="-20"/>
     </wire>
     <wire>
-      <p1 x="80" y="140"/>
-      <p2 x="300" y="140"/>
+      <p1 x="40" y="660"/>
+      <p2 x="220" y="660"/>
     </wire>
     <wire>
-      <p1 x="80" y="460"/>
-      <p2 x="300" y="460"/>
+      <p1 x="680" y="660"/>
+      <p2 x="760" y="660"/>
     </wire>
     <wire>
-      <p1 x="720" y="460"/>
-      <p2 x="820" y="460"/>
+      <p1 x="20" y="20"/>
+      <p2 x="520" y="20"/>
     </wire>
     <wire>
-      <p1 x="200" y="400"/>
-      <p2 x="300" y="400"/>
+      <p1 x="680" y="20"/>
+      <p2 x="760" y="20"/>
     </wire>
     <wire>
-      <p1 x="200" y="720"/>
-      <p2 x="300" y="720"/>
+      <p1 x="20" y="280"/>
+      <p2 x="220" y="280"/>
     </wire>
     <wire>
-      <p1 x="80" y="80"/>
-      <p2 x="540" y="80"/>
+      <p1 x="700" y="280"/>
+      <p2 x="760" y="280"/>
     </wire>
     <wire>
-      <p1 x="540" y="80"/>
-      <p2 x="1440" y="80"/>
+      <p1 x="680" y="920"/>
+      <p2 x="760" y="920"/>
     </wire>
     <wire>
-      <p1 x="980" y="340"/>
-      <p2 x="1080" y="340"/>
+      <p1 x="40" y="540"/>
+      <p2 x="220" y="540"/>
     </wire>
     <wire>
-      <p1 x="640" y="340"/>
-      <p2 x="820" y="340"/>
+      <p1 x="680" y="540"/>
+      <p2 x="760" y="540"/>
     </wire>
     <wire>
-      <p1 x="640" y="660"/>
-      <p2 x="1060" y="660"/>
+      <p1 x="540" y="160"/>
+      <p2 x="760" y="160"/>
     </wire>
     <wire>
-      <p1 x="1060" y="280"/>
-      <p2 x="1100" y="280"/>
+      <p1 x="680" y="800"/>
+      <p2 x="760" y="800"/>
     </wire>
     <wire>
-      <p1 x="200" y="280"/>
-      <p2 x="300" y="280"/>
+      <p1 x="680" y="420"/>
+      <p2 x="720" y="420"/>
     </wire>
     <wire>
-      <p1 x="540" y="280"/>
-      <p2 x="820" y="280"/>
+      <p1 x="40" y="420"/>
+      <p2 x="220" y="420"/>
     </wire>
     <wire>
-      <p1 x="200" y="600"/>
-      <p2 x="300" y="600"/>
+      <p1 x="680" y="1060"/>
+      <p2 x="720" y="1060"/>
     </wire>
     <wire>
-      <p1 x="1040" y="600"/>
-      <p2 x="1060" y="600"/>
+      <p1 x="780" y="1060"/>
+      <p2 x="800" y="1060"/>
     </wire>
     <wire>
-      <p1 x="200" y="540"/>
-      <p2 x="300" y="540"/>
+      <p1 x="680" y="-40"/>
+      <p2 x="760" y="-40"/>
     </wire>
     <wire>
-      <p1 x="640" y="540"/>
-      <p2 x="820" y="540"/>
+      <p1 x="40" y="40"/>
+      <p2 x="540" y="40"/>
     </wire>
     <wire>
-      <p1 x="980" y="540"/>
-      <p2 x="1040" y="540"/>
+      <p1 x="680" y="40"/>
+      <p2 x="760" y="40"/>
     </wire>
     <wire>
-      <p1 x="720" y="220"/>
-      <p2 x="820" y="220"/>
+      <p1 x="40" y="300"/>
+      <p2 x="220" y="300"/>
     </wire>
     <wire>
-      <p1 x="1340" y="220"/>
-      <p2 x="1360" y="220"/>
+      <p1 x="520" y="940"/>
+      <p2 x="760" y="940"/>
     </wire>
     <wire>
-      <p1 x="200" y="220"/>
-      <p2 x="300" y="220"/>
+      <p1 x="40" y="180"/>
+      <p2 x="220" y="180"/>
     </wire>
     <wire>
-      <p1 x="540" y="480"/>
-      <p2 x="820" y="480"/>
+      <p1 x="680" y="440"/>
+      <p2 x="720" y="440"/>
     </wire>
     <wire>
-      <p1 x="720" y="100"/>
-      <p2 x="820" y="100"/>
+      <p1 x="580" y="1080"/>
+      <p2 x="720" y="1080"/>
     </wire>
     <wire>
-      <p1 x="-120" y="100"/>
-      <p2 x="120" y="100"/>
+      <p1 x="680" y="-60"/>
+      <p2 x="760" y="-60"/>
     </wire>
     <wire>
-      <p1 x="120" y="100"/>
-      <p2 x="640" y="100"/>
+      <p1 x="-400" y="-60"/>
+      <p2 x="-280" y="-60"/>
     </wire>
     <wire>
-      <p1 x="120" y="680"/>
-      <p2 x="300" y="680"/>
+      <p1 x="-240" y="-60"/>
+      <p2 x="-180" y="-60"/>
     </wire>
     <wire>
-      <p1 x="460" y="680"/>
-      <p2 x="540" y="680"/>
+      <p1 x="-180" y="-60"/>
+      <p2 x="-160" y="-60"/>
     </wire>
     <wire>
-      <p1 x="1040" y="680"/>
-      <p2 x="1060" y="680"/>
+      <p1 x="-40" y="700"/>
+      <p2 x="220" y="700"/>
     </wire>
     <wire>
-      <p1 x="720" y="360"/>
-      <p2 x="820" y="360"/>
+      <p1 x="520" y="60"/>
+      <p2 x="760" y="60"/>
     </wire>
     <wire>
-      <p1 x="120" y="360"/>
-      <p2 x="300" y="360"/>
+      <p1 x="540" y="580"/>
+      <p2 x="760" y="580"/>
     </wire>
     <wire>
-      <p1 x="460" y="360"/>
-      <p2 x="540" y="360"/>
+      <p1 x="380" y="-200"/>
+      <p2 x="480" y="-200"/>
     </wire>
     <wire>
-      <p1 x="80" y="620"/>
-      <p2 x="300" y="620"/>
+      <p1 x="580" y="200"/>
+      <p2 x="760" y="200"/>
     </wire>
     <wire>
-      <p1 x="540" y="620"/>
-      <p2 x="1060" y="620"/>
+      <p1 x="540" y="840"/>
+      <p2 x="760" y="840"/>
     </wire>
     <wire>
-      <p1 x="80" y="300"/>
-      <p2 x="300" y="300"/>
+      <p1 x="-40" y="460"/>
+      <p2 x="220" y="460"/>
     </wire>
     <wire>
-      <p1 x="200" y="560"/>
-      <p2 x="300" y="560"/>
+      <p1 x="540" y="460"/>
+      <p2 x="720" y="460"/>
     </wire>
     <wire>
-      <p1 x="720" y="560"/>
-      <p2 x="820" y="560"/>
+      <p1 x="680" y="1100"/>
+      <p2 x="720" y="1100"/>
     </wire>
     <wire>
-      <p1 x="200" y="240"/>
-      <p2 x="300" y="240"/>
+      <p1 x="140" y="720"/>
+      <p2 x="220" y="720"/>
     </wire>
     <wire>
-      <p1 x="980" y="180"/>
-      <p2 x="1100" y="180"/>
+      <p1 x="700" y="340"/>
+      <p2 x="720" y="340"/>
     </wire>
     <wire>
-      <p1 x="640" y="180"/>
-      <p2 x="820" y="180"/>
+      <p1 x="140" y="600"/>
+      <p2 x="220" y="600"/>
     </wire>
     <wire>
-      <p1 x="200" y="440"/>
-      <p2 x="300" y="440"/>
+      <p1 x="380" y="-220"/>
+      <p2 x="500" y="-220"/>
     </wire>
     <wire>
-      <p1 x="-340" y="120"/>
-      <p2 x="-220" y="120"/>
+      <p1 x="680" y="220"/>
+      <p2 x="760" y="220"/>
     </wire>
     <wire>
-      <p1 x="-180" y="120"/>
-      <p2 x="-120" y="120"/>
+      <p1 x="-40" y="220"/>
+      <p2 x="220" y="220"/>
     </wire>
     <wire>
-      <p1 x="200" y="120"/>
-      <p2 x="300" y="120"/>
+      <p1 x="140" y="480"/>
+      <p2 x="220" y="480"/>
     </wire>
     <wire>
-      <p1 x="540" y="120"/>
-      <p2 x="820" y="120"/>
+      <p1 x="140" y="740"/>
+      <p2 x="220" y="740"/>
     </wire>
     <wire>
-      <p1 x="-120" y="120"/>
-      <p2 x="-100" y="120"/>
+      <p1 x="680" y="100"/>
+      <p2 x="760" y="100"/>
     </wire>
     <wire>
-      <p1 x="380" y="-60"/>
-      <p2 x="500" y="-60"/>
+      <p1 x="140" y="360"/>
+      <p2 x="220" y="360"/>
     </wire>
     <wire>
-      <p1 x="200" y="700"/>
-      <p2 x="300" y="700"/>
+      <p1 x="700" y="360"/>
+      <p2 x="720" y="360"/>
     </wire>
     <wire>
-      <p1 x="720" y="380"/>
-      <p2 x="820" y="380"/>
+      <p1 x="540" y="1000"/>
+      <p2 x="800" y="1000"/>
     </wire>
     <wire>
-      <p1 x="200" y="380"/>
-      <p2 x="300" y="380"/>
+      <p1 x="140" y="620"/>
+      <p2 x="220" y="620"/>
     </wire>
     <wire>
-      <p1 x="-340" y="60"/>
-      <p2 x="-220" y="60"/>
+      <p1 x="580" y="620"/>
+      <p2 x="760" y="620"/>
     </wire>
     <wire>
-      <p1 x="80" y="80"/>
-      <p2 x="80" y="140"/>
+      <p1 x="940" y="620"/>
+      <p2 x="960" y="620"/>
     </wire>
     <wire>
-      <p1 x="80" y="140"/>
-      <p2 x="80" y="300"/>
+      <p1 x="140" y="240"/>
+      <p2 x="220" y="240"/>
     </wire>
     <wire>
-      <p1 x="80" y="460"/>
-      <p2 x="80" y="620"/>
+      <p1 x="680" y="240"/>
+      <p2 x="760" y="240"/>
     </wire>
     <wire>
-      <p1 x="80" y="300"/>
-      <p2 x="80" y="460"/>
+      <p1 x="580" y="880"/>
+      <p2 x="760" y="880"/>
     </wire>
     <wire>
-      <p1 x="640" y="100"/>
-      <p2 x="640" y="180"/>
+      <p1 x="140" y="500"/>
+      <p2 x="220" y="500"/>
     </wire>
     <wire>
-      <p1 x="640" y="180"/>
-      <p2 x="640" y="340"/>
+      <p1 x="700" y="500"/>
+      <p2 x="960" y="500"/>
     </wire>
     <wire>
-      <p1 x="640" y="540"/>
-      <p2 x="640" y="660"/>
+      <p1 x="-400" y="-120"/>
+      <p2 x="-280" y="-120"/>
     </wire>
     <wire>
-      <p1 x="640" y="340"/>
-      <p2 x="640" y="540"/>
+      <p1 x="-180" y="-120"/>
+      <p2 x="580" y="-120"/>
     </wire>
     <wire>
-      <p1 x="1440" y="80"/>
-      <p2 x="1440" y="200"/>
+      <p1 x="20" y="760"/>
+      <p2 x="220" y="760"/>
     </wire>
     <wire>
-      <p1 x="1440" y="200"/>
-      <p2 x="1440" y="640"/>
+      <p1 x="140" y="120"/>
+      <p2 x="220" y="120"/>
     </wire>
     <wire>
-      <p1 x="1040" y="540"/>
-      <p2 x="1040" y="600"/>
+      <p1 x="680" y="120"/>
+      <p2 x="760" y="120"/>
     </wire>
     <wire>
-      <p1 x="-120" y="100"/>
-      <p2 x="-120" y="120"/>
+      <p1 x="520" y="1020"/>
+      <p2 x="720" y="1020"/>
     </wire>
     <wire>
-      <p1 x="120" y="100"/>
-      <p2 x="120" y="200"/>
+      <p1 x="140" y="380"/>
+      <p2 x="220" y="380"/>
     </wire>
     <wire>
-      <p1 x="120" y="200"/>
-      <p2 x="120" y="360"/>
+      <p1 x="800" y="1000"/>
+      <p2 x="800" y="1060"/>
     </wire>
     <wire>
-      <p1 x="120" y="520"/>
-      <p2 x="120" y="680"/>
+      <p1 x="960" y="500"/>
+      <p2 x="960" y="620"/>
     </wire>
     <wire>
-      <p1 x="120" y="360"/>
-      <p2 x="120" y="520"/>
+      <p1 x="-180" y="-120"/>
+      <p2 x="-180" y="-60"/>
     </wire>
     <wire>
-      <p1 x="1080" y="200"/>
-      <p2 x="1080" y="340"/>
+      <p1 x="-180" y="-60"/>
+      <p2 x="-180" y="0"/>
     </wire>
     <wire>
-      <p1 x="-220" y="60"/>
-      <p2 x="-220" y="100"/>
+      <p1 x="580" y="-120"/>
+      <p2 x="580" y="-20"/>
     </wire>
     <wire>
-      <p1 x="540" y="-60"/>
-      <p2 x="540" y="80"/>
+      <p1 x="580" y="200"/>
+      <p2 x="580" y="620"/>
     </wire>
     <wire>
-      <p1 x="540" y="200"/>
-      <p2 x="540" y="280"/>
+      <p1 x="580" y="-20"/>
+      <p2 x="580" y="200"/>
     </wire>
     <wire>
-      <p1 x="540" y="480"/>
-      <p2 x="540" y="520"/>
+      <p1 x="580" y="620"/>
+      <p2 x="580" y="880"/>
     </wire>
     <wire>
-      <p1 x="540" y="520"/>
-      <p2 x="540" y="620"/>
+      <p1 x="580" y="880"/>
+      <p2 x="580" y="1080"/>
     </wire>
     <wire>
-      <p1 x="540" y="280"/>
-      <p2 x="540" y="360"/>
+      <p1 x="20" y="20"/>
+      <p2 x="20" y="280"/>
     </wire>
     <wire>
-      <p1 x="540" y="80"/>
-      <p2 x="540" y="120"/>
+      <p1 x="20" y="520"/>
+      <p2 x="20" y="760"/>
     </wire>
     <wire>
-      <p1 x="540" y="360"/>
-      <p2 x="540" y="480"/>
+      <p1 x="20" y="280"/>
+      <p2 x="20" y="520"/>
     </wire>
     <wire>
-      <p1 x="540" y="620"/>
-      <p2 x="540" y="680"/>
+      <p1 x="-40" y="0"/>
+      <p2 x="-40" y="220"/>
     </wire>
     <wire>
-      <p1 x="540" y="120"/>
-      <p2 x="540" y="200"/>
+      <p1 x="-40" y="460"/>
+      <p2 x="-40" y="700"/>
+    </wire>
+    <wire>
+      <p1 x="-40" y="220"/>
+      <p2 x="-40" y="460"/>
+    </wire>
+    <wire>
+      <p1 x="-280" y="-120"/>
+      <p2 x="-280" y="-80"/>
+    </wire>
+    <wire>
+      <p1 x="40" y="40"/>
+      <p2 x="40" y="180"/>
+    </wire>
+    <wire>
+      <p1 x="40" y="300"/>
+      <p2 x="40" y="420"/>
+    </wire>
+    <wire>
+      <p1 x="40" y="660"/>
+      <p2 x="40" y="780"/>
+    </wire>
+    <wire>
+      <p1 x="40" y="420"/>
+      <p2 x="40" y="540"/>
+    </wire>
+    <wire>
+      <p1 x="40" y="180"/>
+      <p2 x="40" y="300"/>
+    </wire>
+    <wire>
+      <p1 x="40" y="540"/>
+      <p2 x="40" y="660"/>
+    </wire>
+    <wire>
+      <p1 x="520" y="-200"/>
+      <p2 x="520" y="20"/>
+    </wire>
+    <wire>
+      <p1 x="520" y="20"/>
+      <p2 x="520" y="60"/>
+    </wire>
+    <wire>
+      <p1 x="520" y="60"/>
+      <p2 x="520" y="940"/>
+    </wire>
+    <wire>
+      <p1 x="520" y="940"/>
+      <p2 x="520" y="1020"/>
+    </wire>
+    <wire>
+      <p1 x="700" y="280"/>
+      <p2 x="700" y="340"/>
+    </wire>
+    <wire>
+      <p1 x="700" y="360"/>
+      <p2 x="700" y="500"/>
+    </wire>
+    <wire>
+      <p1 x="540" y="-220"/>
+      <p2 x="540" y="0"/>
+    </wire>
+    <wire>
+      <p1 x="540" y="160"/>
+      <p2 x="540" y="460"/>
+    </wire>
+    <wire>
+      <p1 x="540" y="460"/>
+      <p2 x="540" y="580"/>
+    </wire>
+    <wire>
+      <p1 x="540" y="1000"/>
+      <p2 x="540" y="1040"/>
+    </wire>
+    <wire>
+      <p1 x="540" y="0"/>
+      <p2 x="540" y="40"/>
+    </wire>
+    <wire>
+      <p1 x="540" y="40"/>
+      <p2 x="540" y="160"/>
+    </wire>
+    <wire>
+      <p1 x="540" y="580"/>
+      <p2 x="540" y="840"/>
+    </wire>
+    <wire>
+      <p1 x="540" y="840"/>
+      <p2 x="540" y="1000"/>
     </wire>
   </wires>
   <measurementOrdering/>
