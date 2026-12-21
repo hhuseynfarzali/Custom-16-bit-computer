@@ -1,0 +1,19 @@
+// Start with reserving virtual space of main kernel (PID: 1)
+    mappt $0x001, $0x0F01 ; VPN: 0 => PFN: 1 ; .text sections starts
+    mappt $0x011, $0x0F02 ; VPN: 1 => PFN: 2
+    mappt $0x021, $0x0F03 ; VPN: 2 => PFN: 3
+    mappt $0x031, $0x0704 ; VPN: 3 => PFN: 4 ; .data section
+    mappt $0x041, $0x0705 ; VPN: 4 => PFN: 5 ; .stack section
+
+// Continue with letting kernel to be able to read spaces of other programs
+    mov  $0x0061, %ax     ; VPN = [6, 7, ..., 256()]  
+    mov  $0x0306, %bx     ; PFN= [6, 7 ..., 256(max)] with permission bits of V=1, R=1
+map_ro_loop:
+    mappt %ax, %bx
+    add  $0x0010, %ax     ; next VPN
+    add  $0x0001, %bx     ; next PFN
+    cmp  $0x0400, %bx     ; finished PFN 0xFF?
+    jz   map_ro_done
+    jp   map_ro_loop
+map_ro_done:
+    swpid $1, $0x0000     ; switch boot process to main kernel (pid: 0 -> 1)

@@ -1,0 +1,3 @@
+.equ main_kernel.print 0x002f
+.equ main_kernel.yield 0x0089
+.equ main_kernel.exit 0x00c1

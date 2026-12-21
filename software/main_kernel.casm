@@ -1,0 +1,216 @@
+.global print
+.global yield
+.global exit
+
+.equ _text  0x0000
+.equ _data  0x0300
+.equ _stack 0x0400
+
+.macro Persist_Kernel_Stack
+    mov %sp, _kernel_sp   ; persist kernel's stack pointers before swpid
+    mov %bp, _kernel_bp
+.endm
+
+.macro Persist_Caller_Stack
+    mov %sp, _caller_sp   ; save stack pointers of the caller
+    mov %bp, _caller_bp
+.endm
+
+.macro Restore_Kernel_Stack
+    mov _kernel_sp, %sp   ; restore stack pointers of the kernel
+    mov _kernel_bp, %bp
+.endm
+
+.macro Restore_Caller_Stack
+    mov _caller_sp, %sp   ; restore stack pointers of the caller
+    mov _caller_bp, %bp
+.endm
+
+.org _text
+    mov $0x4FF, %sp       ; init kernel stack at top of _stack segment
+    mov $0x4FF, %bp
+
+    mappt $0x008, $0x1B08 ; [0 -> 8; W = 0] (_text of proc8)
+    mappt $0x018, $0x1709 ; [1 -> 9; only V, R = 1] (_data of proc8)
+    mappt $0x028, $0x170A ; [2 -> A; only V, R = 1] (_stack of proc8)
+
+    mappt $0x009, $0x1B0B ; [0 -> B; W = 0] (_text of proc9)
+    mappt $0x019, $0x170C ; [1 -> C; only V, R = 1] (_data of proc9)
+    mappt $0x029, $0x170D ; [2 -> D; only V, R = 1] (_stack of proc9)
+
+    Persist_Kernel_Stack
+
+    mov $_pcb_9, %bx
+    call _rq_push
+
+    mov _current_pcb, %ax
+    swpid (%ax), 1(%ax)   ; start initial process
+
+print:
+    Persist_Caller_Stack
+    Restore_Kernel_Stack
+
+    push %dx              ; save caller's return pc
+    mov $_p_prefix, %cx
+    call _print           ; print prefix
+
+    mov _current_pcb, %ax
+    mov 7(%ax), %cx       ; caller's offset base (kernel - caller physical diff)
+    add %bx, %cx          ; &argv + base
+    call _print           ; print caller's argv
+
+    mov $0, %ax           ; return 0 (success)
+    pop %dx               ; restore caller's return pc
+    
+    Persist_Kernel_Stack
+    Restore_Caller_Stack
+
+    mov _current_pcb, %bx
+    swpid (%bx), %dx      ; return to caller
+
+_print:
+    mov (%cx), %ax
+    cmp $0, %ax
+    jz __p_done
+    out %ax
+    add $1, %cx
+    jp _print
+__p_done:
+    ret
+
+
+yield:
+    Persist_Caller_Stack
+    Restore_Kernel_Stack
+
+    push %ax              ; save caller's ax on kernel stack
+    mov _current_pcb, %ax
+    mov %dx, 1(%ax)       ; pcb.pc
+    mov _caller_sp, 2(%ax); pcb.sp
+    mov _caller_bp, 3(%ax); pcb.bp
+    pop %dx
+    mov %dx, 4(%ax)       ; pcb.ax
+    mov %bx, 5(%ax)       ; pcb.bx
+    mov %cx, 6(%ax)       ; pcb.cx
+
+    mov _current_pcb, %bx
+    call _rq_push
+    jp __schedule
+
+exit:
+    Restore_Kernel_Stack
+    jp __schedule
+
+__schedule:
+    call _rq_pop
+    cmp $1, %ax
+    jz __all_done           ; no process is ready to be operated on
+    mov %ax, %dx
+    jp __resume              ; found a ready process
+
+__resume:
+    Persist_Kernel_Stack
+
+    mov %dx, _current_pcb
+    mov 2(%dx), %sp
+    mov 3(%dx), %bp
+    mov 4(%dx), %ax
+    mov 5(%dx), %bx
+    mov 6(%dx), %cx
+    swpid (%dx), 1(%dx)     ; switch to selected process
+
+__all_done: hlt
+
+_rq_push:                   ; accepts a pcb input in %bx
+    mov _rq_count, %ax
+    cmp $8, %ax
+    jz __q_invalid
+
+    mov $_rq_buf, %cx
+    mov _rq_tail, %ax
+    mov %bx, 0(%cx, %ax)
+
+    mov _rq_tail, %bx
+    add $1, %bx
+    and $7, %bx
+    mov %bx, _rq_tail
+
+    mov _rq_count, %bx
+    add $1, %bx
+    mov %bx, _rq_count
+
+    jp __push_success
+
+__push_success:
+    mov $0, %ax             ; return success/failure -> 0/1 code
+    ret
+
+_rq_pop:                    ; accepts no input
+    mov _rq_count, %ax
+    cmp $0, %ax
+    jz __q_invalid
+
+    mov $_rq_buf, %cx
+    mov _rq_head, %ax
+    mov 0(%cx, %ax), %ax
+
+    mov _rq_head, %bx
+    add $1, %bx
+    and $7, %bx
+    mov %bx, _rq_head
+
+    mov _rq_count, %bx
+    sub $1, %bx
+    mov %bx, _rq_count
+    ret                     ; return popped pcb via %ax
+    
+__q_invalid:
+    mov $1, %ax
+    ret
+
+.org _data
+    _p_prefix:    .str "system: "
+
+    _kernel_sp:   .word 0
+    _kernel_bp:   .word 0
+    _caller_sp:   .word 0
+    _caller_bp:   .word 0
+
+    _current_pcb: .word _pcb_8
+
+    _rq_head: .word 0
+    _rq_tail: .word 0
+    _rq_count: .word 0
+    _rq_buf:
+        .word 0
+        .word 0
+        .word 0
+        .word 0
+
+        .word 0
+        .word 0
+        .word 0
+        .word 0
+    
+
+    _pcb_8: .obj {
+        pid:   .word 8,
+        pc:    .word 0x0000,
+        sp:    .word 0x0200,
+        bp:    .word 0x02FF,
+        ax:    .word 0,
+        bx:    .word 0,
+        cx:    .word 0,
+        base:  .word 0x0800,
+    }
+
+    _pcb_9: .obj {
+        pid:   .word 9,
+        pc:    .word 0x0000,
+        sp:    .word 0x0200,
+        bp:    .word 0x02FF,
+        ax:    .word 0,
+        bx:    .word 0,
+        cx:    .word 0,
+        base:  .word 0x0B00,
+    }

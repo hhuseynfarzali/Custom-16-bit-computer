@@ -1,0 +1,26 @@
+.import symbols.casm
+.equ _text  0x0000
+.equ _data  0x0100
+.equ _stack 0x0200
+
+.org _text
+    mov $0x0200, %sp
+    mov $0x02FF, %bp
+
+    mov $msg1, %bx
+    syscall $main_kernel.print
+    cmp $0, %ax
+    jz success
+    hlt
+success:
+    syscall $main_kernel.yield
+    mov %sp, %bx
+    syscall $main_kernel.print
+    syscall $main_kernel.exit
+    hlt
+
+.org _data
+    msg1: .str "Hello, world again from proc9!\n"
+
+.org _stack
+    check: .str "I am still here. and I am proc9!\n"
