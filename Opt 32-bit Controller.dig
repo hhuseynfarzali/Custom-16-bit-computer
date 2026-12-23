@@ -2920,6 +2920,82 @@
       </elementAttributes>
       <pos x="740" y="1240"/>
     </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>NetName</string>
+          <string>end #disk</string>
+        </entry>
+      </elementAttributes>
+      <pos x="980" y="460"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>end #disk</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1420" y="1260"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Out</elementName>
+      <elementAttributes>
+        <entry>
+          <string>small</string>
+          <boolean>true</boolean>
+        </entry>
+        <entry>
+          <string>Label</string>
+          <string>end #disk</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1440" y="1260"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>NetName</string>
+          <string>end #key</string>
+        </entry>
+      </elementAttributes>
+      <pos x="980" y="480"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>NetName</string>
+          <string>end #key</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1420" y="1300"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Out</elementName>
+      <elementAttributes>
+        <entry>
+          <string>small</string>
+          <boolean>true</boolean>
+        </entry>
+        <entry>
+          <string>Label</string>
+          <string>end #key</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1440" y="1300"/>
+    </visualElement>
   </visualElements>
   <wires>
     <wire>
@@ -3005,6 +3081,10 @@
     <wire>
       <p1 x="420" y="660"/>
       <p2 x="440" y="660"/>
+    </wire>
+    <wire>
+      <p1 x="1420" y="1300"/>
+      <p2 x="1440" y="1300"/>
     </wire>
     <wire>
       <p1 x="40" y="920"/>
@@ -3235,6 +3315,10 @@
       <p2 x="1200" y="460"/>
     </wire>
     <wire>
+      <p1 x="960" y="460"/>
+      <p2 x="980" y="460"/>
+    </wire>
+    <wire>
       <p1 x="1420" y="1100"/>
       <p2 x="1440" y="1100"/>
     </wire>
@@ -3303,6 +3387,10 @@
       <p2 x="1200" y="480"/>
     </wire>
     <wire>
+      <p1 x="960" y="480"/>
+      <p2 x="980" y="480"/>
+    </wire>
+    <wire>
       <p1 x="1420" y="740"/>
       <p2 x="1440" y="740"/>
     </wire>
@@ -3341,6 +3429,10 @@
     <wire>
       <p1 x="420" y="620"/>
       <p2 x="440" y="620"/>
+    </wire>
+    <wire>
+      <p1 x="1420" y="1260"/>
+      <p2 x="1440" y="1260"/>
     </wire>
     <wire>
       <p1 x="540" y="240"/>

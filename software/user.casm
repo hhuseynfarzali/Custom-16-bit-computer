@@ -5,7 +5,7 @@
 .equ _stack 0x0200
 
 .org _text
-    mov $0x0200, %sp
+    mov $0x02FF, %sp
     mov $0x02FF, %bp
 
     mov $msg1, %bx
@@ -15,13 +15,7 @@
     hlt
 success:
     syscall $main_kernel.yield
-    mov %sp, %bx
-    syscall $main_kernel.print
     syscall $main_kernel.exit
-    hlt
 
 .org _data
-    msg1: .str "Hello, world!\n"
-
-.org _stack
-    check: .str "I am still here.\n"
+    msg1: .str "Hello, world from proc8!\n"

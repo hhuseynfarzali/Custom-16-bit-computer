@@ -1673,7 +1673,7 @@ static void register_instructions(void)
     };
     set_seq(OP_SWPID, REG, REG, swpid_reg_reg, 3);
 
-        const uint32_t swpid_ireg_reg[] = {
+    const uint32_t swpid_ireg_reg[] = {
         STEP(
             .addr = ADDR_PC,
             .data = DATA_RAM,
@@ -1701,7 +1701,7 @@ static void register_instructions(void)
     };
     set_seq(OP_SWPID, IREG, REG, swpid_ireg_reg, 3);
 
-        const uint32_t swpid_ireg_ireg[] = {
+    const uint32_t swpid_ireg_ireg[] = {
         STEP(
             .addr = ADDR_PC,
             .data = DATA_RAM,
@@ -1737,7 +1737,7 @@ static void register_instructions(void)
     };
     set_seq(OP_SWPID, IREG, IREG, swpid_ireg_ireg, 4);
 
-        const uint32_t swpid_ireg_freg[] = {
+    const uint32_t swpid_ireg_freg[] = {
         STEP(
             .addr = ADDR_PC,
             .data = DATA_RAM,
@@ -1782,6 +1782,68 @@ static void register_instructions(void)
         )
     };
     set_seq(OP_SWPID, IREG, FREG, swpid_ireg_freg, 5);
+
+    // RDISK
+    const uint32_t rdisk_imm_reg[] = {
+        STEP(.addr = ADDR_PC,  .data = DATA_RAM,  .dst = DST_ABR, .acc = FETCH, .mod = FULL_WORD, .inc_pc = 1),
+        STEP(.addr = ADDR_PC,  .data = DATA_RAM,  .dst = DST_RS,  .acc = FETCH, .mod = FULL_WORD),
+        STEP(.addr = ADDR_ABR, .data = DATA_DISK, .dst = DST_RS1, .acc = IDLE,  .inc_pc = 1, .rst_mc = 1)
+    };
+    set_seq(OP_RDISK, IMM, REG, rdisk_imm_reg, 3);
+
+    const uint32_t rdisk_reg_reg[] = {
+        STEP(.addr = ADDR_PC,  .data = DATA_RAM,  .dst = DST_RS,  .acc = FETCH, .mod = FULL_WORD),
+        STEP(.addr = ADDR_RS1, .data = DATA_DISK, .dst = DST_RS2, .acc = IDLE,  .inc_pc = 1, .rst_mc = 1)
+    };
+    set_seq(OP_RDISK, REG, REG, rdisk_reg_reg, 2);
+
+    const uint32_t rdisk_reg_ireg[] = {
+        STEP(.addr = ADDR_PC,  .data = DATA_RAM,  .dst = DST_RS,  .acc = FETCH, .mod = FULL_WORD),
+        STEP(.addr = ADDR_RS1, .data = DATA_DISK, .dst = DST_T1,  .acc = IDLE),
+        STEP(.addr = ADDR_RS2, .data = DATA_T1,   .dst = DST_RAM, .acc = WRITE, .mod = FULL_WORD, .inc_pc = 1, .rst_mc = 1)
+    };
+    set_seq(OP_RDISK, REG, IREG, rdisk_reg_ireg, 3);
+
+    const uint32_t rdisk_imm_freg[] = {
+        STEP(.addr = ADDR_PC,  .data = DATA_RAM,  .dst = DST_ABR, .acc = FETCH, .mod = FULL_WORD, .inc_pc = 1),
+        STEP(.addr = ADDR_ABR, .data = DATA_DISK, .dst = DST_T1,  .acc = IDLE),
+        STEP(.addr = ADDR_PC,  .data = DATA_RAM,  .dst = DST_AGU, .acc = FETCH, .mod = FULL_WORD),
+        STEP(.addr = ADDR_AGU, .data = DATA_T1,   .dst = DST_RAM, .acc = WRITE, .mod = FULL_WORD, .inc_pc = 1, .rst_mc = 1)
+    };
+    set_seq(OP_RDISK, IMM, FREG, rdisk_imm_freg, 4);
+
+    const uint32_t rdisk_reg_freg[] = {
+        STEP(.addr = ADDR_PC,  .data = DATA_RAM,  .dst = DST_RS,  .acc = FETCH, .mod = FULL_WORD, .inc_pc = 1),
+        STEP(.addr = ADDR_RS1, .data = DATA_DISK, .dst = DST_T1,  .acc = IDLE),
+        STEP(.addr = ADDR_PC,  .data = DATA_RAM,  .dst = DST_AGU, .acc = FETCH, .mod = FULL_WORD),
+        STEP(.addr = ADDR_AGU, .data = DATA_T1,   .dst = DST_RAM, .acc = WRITE, .mod = FULL_WORD, .inc_pc = 1, .rst_mc = 1)
+    };
+    set_seq(OP_RDISK, REG, FREG, rdisk_reg_freg, 4);
+
+    // RKEY
+    const uint32_t rkey_reg[] = {
+        STEP(.addr = ADDR_PC,  .data = DATA_RAM, .dst = DST_RS,  .acc = FETCH, .mod = FULL_WORD),
+        STEP(.data = DATA_KEY, .dst = DST_RS1,  .acc = IDLE,  .inc_pc = 1, .rst_mc = 1)
+    };
+    set_seq(OP_RKEY, REG, AMOD_NONE, rkey_reg, 2);
+
+    const uint32_t rkey_mem[] = {
+        STEP(.addr = ADDR_PC,  .data = DATA_RAM, .dst = DST_ABR, .acc = FETCH, .mod = FULL_WORD),
+        STEP(.addr = ADDR_ABR, .data = DATA_KEY, .dst = DST_RAM, .acc = WRITE, .mod = FULL_WORD, .inc_pc = 1, .rst_mc = 1)
+    };
+    set_seq(OP_RKEY, MEM, AMOD_NONE, rkey_mem, 2);
+
+    const uint32_t rkey_ireg[] = {
+        STEP(.addr = ADDR_PC,  .data = DATA_RAM, .dst = DST_RS,  .acc = FETCH, .mod = FULL_WORD),
+        STEP(.addr = ADDR_RS1, .data = DATA_KEY, .dst = DST_RAM, .acc = WRITE, .mod = FULL_WORD, .inc_pc = 1, .rst_mc = 1)
+    };
+    set_seq(OP_RKEY, IREG, AMOD_NONE, rkey_ireg, 2);
+
+    const uint32_t rkey_freg[] = {
+        STEP(.addr = ADDR_PC,  .data = DATA_RAM, .dst = DST_AGU, .acc = FETCH, .mod = FULL_WORD),
+        STEP(.addr = ADDR_AGU, .data = DATA_KEY, .dst = DST_RAM, .acc = WRITE, .mod = FULL_WORD, .inc_pc = 1, .rst_mc = 1)
+    };
+    set_seq(OP_RKEY, FREG, AMOD_NONE, rkey_freg, 2);
 }
 
 int main(void)

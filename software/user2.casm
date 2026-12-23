@@ -20,7 +20,7 @@ success:
     hlt
 
 .org _data
-    msg1: .str "Hello, world again from proc9!\n"
+    msg1: .str "Hello, world from proc9!\n"
 
 .org _stack
     check: .str "I am still here. and I am proc9!\n"

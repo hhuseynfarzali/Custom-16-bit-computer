@@ -36,7 +36,7 @@ enum DataBusAsSource
     DATA_T1, DATA_T2,
     DATA_PC, DATA_RAM, DATA_ALU1, DATA_ALU2,
     DATA_FLG, DATA_AGU,
-    DATA_RS1, DATA_RS2
+    DATA_RS1, DATA_RS2, DATA_DISK, DATA_KEY
 };
 
 enum DataBusAsDestination
@@ -153,6 +153,9 @@ enum OpCode
     OP_OUT          = 0x25,
 
     OP_SWPID        = 0x26,
+
+    OP_RDISK        = 0x27,
+    OP_RKEY         = 0x28,
 };
 
 #endif

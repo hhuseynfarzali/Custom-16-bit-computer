@@ -1,0 +1,72 @@
+.import symbols.casm
+
+.equ _text  0x0000
+.equ _data  0x0100
+.equ _stack 0x0200
+
+.org _text
+    mov $0x02FF, %bp
+    mov $0x02FF, %sp         ; init stack pointers
+
+key_print:
+    rkey %ax
+    cmp $0, %ax
+    jz _nothing
+
+    cmp $0x08, %ax
+    jz _backspace
+
+    out %ax
+
+    cmp $0x0A, %ax
+    jz _end
+
+    mov $input, %bx
+    mov index, %cx
+    mov %ax, 0(%bx, %cx)
+
+    add $1, %cx
+    mov %cx, index
+    jp key_print
+
+
+_nothing:
+    syscall $main_kernel.yield
+    jp key_print
+
+_backspace:
+    mov index, %cx
+    cmp $0, %cx
+    jz key_print
+
+    sub $1, %cx
+    mov %cx, index
+    out $0x08
+    jp key_print
+
+_end:
+    mov $input, %bx
+    mov index, %cx
+    mov $0, 0(%bx, %cx)
+
+    syscall $main_kernel.spawn
+    cmp $0, %ax
+    jz _spawn_ok
+
+    out $'>'
+    out $' '
+    mov $err_msg, %bx
+    syscall $main_kernel.print
+    jp _continue
+
+_spawn_ok:
+    syscall $main_kernel.yield
+
+_continue:
+    mov $0, index
+    jp key_print
+
+.org _data
+    err_msg: .str "Process not found.\n"
+    index:   .word 0
+    input:   .space 32

@@ -1,6 +1,7 @@
 .global print
 .global yield
 .global exit
+.global spawn
 
 .equ _text  0x0000
 .equ _data  0x0300
@@ -34,14 +35,7 @@
     mappt $0x018, $0x1709 ; [1 -> 9; only V, R = 1] (_data of proc8)
     mappt $0x028, $0x170A ; [2 -> A; only V, R = 1] (_stack of proc8)
 
-    mappt $0x009, $0x1B0B ; [0 -> B; W = 0] (_text of proc9)
-    mappt $0x019, $0x170C ; [1 -> C; only V, R = 1] (_data of proc9)
-    mappt $0x029, $0x170D ; [2 -> D; only V, R = 1] (_stack of proc9)
-
     Persist_Kernel_Stack
-
-    mov $_pcb_9, %bx
-    call _rq_push
 
     mov _current_pcb, %ax
     swpid (%ax), 1(%ax)   ; start initial process
@@ -51,8 +45,6 @@ print:
     Restore_Kernel_Stack
 
     push %dx              ; save caller's return pc
-    mov $_p_prefix, %cx
-    call _print           ; print prefix
 
     mov _current_pcb, %ax
     mov 7(%ax), %cx       ; caller's offset base (kernel - caller physical diff)
@@ -168,9 +160,171 @@ __q_invalid:
     mov $1, %ax
     ret
 
-.org _data
-    _p_prefix:    .str "system: "
+_disk_find:
+    mov $1, _df_entry
+    mov $0, _df_index
+    mov %bx, _df_name_ptr
 
+    rdisk $0x0000, %ax      ; how many programs live in disk
+    cmp $0, %ax             ; no programs, then fail
+    jz __df_fail
+    mov %ax, _df_remnd
+
+__df_loop:
+    mov _df_entry, %dx
+    add _df_index, %dx
+    rdisk %dx, %ax
+    
+    mov _df_name_ptr, %bx
+    mov _df_index, %cx
+    cmp 0(%bx, %cx), %ax
+    jnz __df_mismatch       ; if a char mismatch then reloop
+
+    cmp $0, %ax             ; if, at the end, null byte -> full string match
+    jz __df_done
+
+    add $1, %cx
+    mov %cx, _df_index
+    jp __df_loop
+
+__df_mismatch:
+    mov _df_entry, %ax
+    add $10, %ax
+    mov %ax, _df_entry
+    mov $0, _df_index
+
+    mov _df_remnd, %ax
+    sub $1, %ax
+    mov %ax, _df_remnd
+    
+    cmp $0, %ax
+    jz __df_fail
+    jp __df_loop
+
+__df_fail:
+    mov $1, %ax
+    ret
+
+__df_done:
+    mov _df_entry, %dx
+    add $8, %dx
+    rdisk %dx, %bx          ; start_addr (entry + 8)
+    add $1, %dx
+    rdisk %dx, %cx          ; word_len   (entry + 9)
+    mov $0, %ax
+    ret
+
+spawn:
+    Persist_Caller_Stack
+    Restore_Kernel_Stack
+    push %dx              ; save caller's return pc
+
+    mov _current_pcb, %ax
+    add 7(%ax), %bx       ; %bx = user_ptr + caller's base
+    call _disk_find       ; %ax=0 (%bx=start_addr, %cx=word_len) or %ax=1
+    cmp $0, %ax
+    jnz __sp_fail
+
+    mov _next_pid, %ax
+    cmp $16, %ax          ; max PID = 15 (4-bit %pid)
+    jz __sp_fail
+
+    mov %bx, _sp_daddr
+    mov %cx, _sp_len
+
+    mov %cx, %ax
+    add $255, %ax
+    shr $8, %ax           ; pages = (word_len + 255) >> 8
+    cmp $0, %ax
+    jz __sp_min3
+    cmp $1, %ax
+    jz __sp_min3
+    cmp $2, %ax
+    jz __sp_min3
+    jp __sp_pages_ok
+__sp_min3:
+    mov $3, %ax
+__sp_pages_ok:
+    mov %ax, _sp_pages
+
+    ; Copy word_len words from Disk -> RAM
+    mov _next_pfn, %dx
+    shl $8, %dx           ; ram_base = pfn * 0x0100
+    mov %dx, _sp_base
+    mov _sp_daddr, %bx
+    mov _sp_len, %cx
+__sp_copy:
+    cmp $0, %cx
+    jz __sp_copy_done
+    rdisk %bx, (%dx)
+    add $1, %bx
+    add $1, %dx
+    sub $1, %cx
+    jp __sp_copy
+__sp_copy_done:
+
+    ; Map VPN 0 (W=0) and VPN 1..pages-1 (W=1)
+    mov _next_pid, %ax
+    mov _next_pfn, %bx
+    or $0x1B00, %bx
+    mappt %ax, %bx
+
+    mov _sp_pages, %cx
+    sub $1, %cx
+    mov _next_pfn, %bx
+    or $0x1700, %bx
+__sp_map_loop:
+    cmp $0, %cx
+    jz __sp_map_done
+    add $0x0010, %ax
+    add $1, %bx
+    mappt %ax, %bx
+    sub $1, %cx
+    jp __sp_map_loop
+__sp_map_done:
+
+    ; Init PCB slot in _pcb_pool and enqueue
+    mov _next_pid, %ax
+    sub $9, %ax
+    shl $3, %ax           ; (pid - 9) * 8 words
+    add $_pcb_pool, %ax
+
+    mov _next_pid, %bx
+    mov %bx, 0(%ax)       ; pcb.pid
+    mov $0x0000, 1(%ax)   ; pcb.pc
+    mov $0x02FF, 2(%ax)   ; pcb.sp
+    mov $0x02FF, 3(%ax)   ; pcb.bp
+    mov $0, 4(%ax)        ; pcb.ax
+    mov $0, 5(%ax)        ; pcb.bx
+    mov $0, 6(%ax)        ; pcb.cx
+    mov _sp_base, 7(%ax)  ; pcb.base
+
+    mov %ax, %bx
+    call _rq_push
+    cmp $0, %ax
+    jnz __sp_fail
+
+    mov _next_pid, %ax
+    add $1, %ax
+    mov %ax, _next_pid
+
+    mov _next_pfn, %ax
+    add _sp_pages, %ax
+    mov %ax, _next_pfn
+
+    mov $0, %ax
+    jp __sp_ret
+
+__sp_fail:
+    mov $1, %ax
+__sp_ret:
+    pop %dx
+    Persist_Kernel_Stack
+    Restore_Caller_Stack
+    mov _current_pcb, %bx
+    swpid (%bx), %dx
+
+.org _data
     _kernel_sp:   .word 0
     _kernel_bp:   .word 0
     _caller_sp:   .word 0
@@ -192,6 +346,10 @@ __q_invalid:
         .word 0
         .word 0
     
+    _df_index:    .word 0
+    _df_entry:    .word 0
+    _df_remnd:    .word 0
+    _df_name_ptr: .word 0
 
     _pcb_8: .obj {
         pid:   .word 8,
@@ -204,13 +362,10 @@ __q_invalid:
         base:  .word 0x0800,
     }
 
-    _pcb_9: .obj {
-        pid:   .word 9,
-        pc:    .word 0x0000,
-        sp:    .word 0x0200,
-        bp:    .word 0x02FF,
-        ax:    .word 0,
-        bx:    .word 0,
-        cx:    .word 0,
-        base:  .word 0x0B00,
-    }
+    _next_pid:  .word 9
+    _next_pfn:  .word 0x000B
+    _sp_daddr:  .word 0
+    _sp_len:    .word 0
+    _sp_pages:  .word 0
+    _sp_base:   .word 0
+    _pcb_pool:  .space 56     ; 7 PCBs * 8 words (PID 9..15)

@@ -5,14 +5,14 @@
     mappt $0x031, $0x0704 ; VPN: 3 => PFN: 4 ; .data section
     mappt $0x041, $0x0705 ; VPN: 4 => PFN: 5 ; .stack section
 
-// Continue with letting kernel to be able to read spaces of other programs
+// Continue with letting kernel to be able to read & write spaces of other programs
     mov  $0x0061, %ax     ; VPN = [6, 7, ..., 256()]  
-    mov  $0x0306, %bx     ; PFN= [6, 7 ..., 256(max)] with permission bits of V=1, R=1
+    mov  $0x0706, %bx     ; PFN= [6, 7 ..., 256(max)] with permission bits of V=1, R=1
 map_ro_loop:
     mappt %ax, %bx
     add  $0x0010, %ax     ; next VPN
     add  $0x0001, %bx     ; next PFN
-    cmp  $0x0400, %bx     ; finished PFN 0xFF?
+    cmp  $0x0800, %bx     ; finished PFN 0xFF?
     jz   map_ro_done
     jp   map_ro_loop
 map_ro_done:

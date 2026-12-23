@@ -1,3 +1,4 @@
-.equ main_kernel.print 0x002f
-.equ main_kernel.yield 0x0089
-.equ main_kernel.exit 0x00c1
+.equ main_kernel.print 0x001b
+.equ main_kernel.yield 0x006a
+.equ main_kernel.exit 0x00a2
+.equ main_kernel.spawn 0x01b2

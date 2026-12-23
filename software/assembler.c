@@ -81,6 +81,8 @@ static const struct OperationMap optable[] = {
     { "JO",      OP_JO      , false},
     { "OUT",     OP_OUT     , false},
     { "SWPID",   OP_SWPID   , false},
+    { "RDISK",   OP_RDISK   , false},
+    { "RKEY",    OP_RKEY    , false},
 };
 
 static void add_label(const char* name, uint16_t addr) {
@@ -490,6 +492,19 @@ static void process_line(char* line, int pass, uint16_t* pc, uint16_t* vpc, FILE
         (*pc)++;
         (*vpc)++;
         if (close_obj) obj_prefix[0] = '\0';
+        return;
+    }
+    if (strcmp(opname, ".SPACE") == 0) {
+        int count = 0;
+        if (!parse_num(rest, &count) || count < 0) {
+            fprintf(stderr, "Error: bad .space '%s'\n", rest);
+            exit(1);
+        }
+        for (int i = 0; i < count; i++) {
+            if (pass == 2) fprintf(out_file, "0000\n");
+            (*pc)++;
+            (*vpc)++;
+        }
         return;
     }
     if (strcmp(opname, ".OBJ") == 0) {
